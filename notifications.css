@@ -1,0 +1,121 @@
+/* Notifications System */
+.notification-wrapper {
+    position: relative;
+    margin-right: 1rem;
+}
+
+.notification-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+}
+
+.notification-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--foreground);
+}
+
+.notif-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #ef4444;
+    color: white;
+    font-size: 0.625rem;
+    font-weight: 700;
+    padding: 0.125rem 0.375rem;
+    border-radius: 9999px;
+    border: 2px solid var(--background);
+    display: none;
+}
+
+.notif-badge.active {
+    display: block;
+}
+
+.notif-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    width: 320px;
+    background-color: #1e293b;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    overflow: hidden;
+    animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.notif-header {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notif-header h3 {
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.notif-header button {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.notif-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.empty-notif {
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.notif-item {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.notif-item:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.notif-item.unread {
+    background-color: rgba(59, 130, 246, 0.05);
+}
+
+.notif-item p {
+    font-size: 0.813rem;
+    line-height: 1.4;
+    margin-bottom: 0.25rem;
+}
+
+.notif-time {
+    font-size: 0.688rem;
+    color: var(--muted);
+}

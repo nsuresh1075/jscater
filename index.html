@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaterConnect - Find Catering Professionals</title>
+    <meta name="description" content="Connect with catering professionals instantly. Post jobs or find work as a caterer.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Parallax Hero Banner -->
+        <header class="hero-section">
+            <div class="hero-bg" id="hero-bg"></div>
+            <div class="hero-content">
+                <div class="logo-icon">
+                    <i data-lucide="utensils-crossed"></i>
+                </div>
+                <h1 class="hero-title">CaterConnect</h1>
+                <p class="hero-subtitle">Connect with catering professionals instantly</p>
+            </div>
+        </header>
+
+        <!-- Role Cards -->
+        <main class="main-content">
+            <div class="cards-grid">
+                <button class="role-card client-card" onclick="goToLogin('client')">
+                    <div class="card-icon-wrapper client-icon">
+                        <i data-lucide="building-2"></i>
+                    </div>
+                    <div class="card-text">
+                        <h2>Client</h2>
+                        <p>Post catering jobs and find skilled professionals for your events</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Get started</span>
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </button>
+
+                <button class="role-card partner-card" onclick="goToLogin('user')">
+                    <div class="card-icon-wrapper partner-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div class="card-text">
+                        <h2>Partner</h2>
+                        <p>Browse available jobs and start earning with your catering skills</p>
+                    </div>
+                    <div class="card-action">
+                        <span>Get started</span>
+                        <i data-lucide="arrow-right"></i>
+                    </div>
+                </button>
+            </div>
+            <p class="terms-text">By continuing, you agree to our Terms of Service and Privacy Policy</p>
+        </main>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>

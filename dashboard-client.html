@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard - CaterConnect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="dashboard-client.css">
+    <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i data-lucide="utensils"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">CaterConnect</span>
+                    <span class="logo-subtitle">Client</span>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <div class="notification-wrapper">
+                    <button class="notification-btn" id="notif-btn" onclick="toggleNotifications()">
+                        <i data-lucide="bell"></i>
+                        <span class="notif-badge" id="notif-count">0</span>
+                    </button>
+                    <div class="notif-dropdown" id="notif-dropdown" style="display: none;">
+                        <div class="notif-header">
+                            <h3>Notifications</h3>
+                            <button onclick="clearNotifs()">Clear all</button>
+                        </div>
+                        <div class="notif-list" id="notif-list">
+                            <p class="empty-notif">No new notifications</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="icon-btn" onclick="logout()" title="Logout">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-info">
+                    <div class="avatar-circle" id="avatar-initial">R</div>
+                    <img id="user-avatar" src="" style="display:none; width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover;">
+                    <div class="welcome-text">
+                        <h2>Hi, <span id="user-name-display">Rajesh</span></h2>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="openPostModal()">
+                    <i data-lucide="plus"></i> POST A NEW ORDER
+                </button>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-container" id="main-stats">
+                <div class="stat-box">
+                    <i data-lucide="clipboard-list"></i>
+                    <h3 id="stat-active">0</h3>
+                    <p>Active Orders</p>
+                </div>
+                <div class="stat-box">
+                    <i data-lucide="alert-circle"></i>
+                    <h3 id="stat-incomplete">0</h3>
+                    <p>Incomplete Orders</p>
+                </div>
+                <div class="stat-box">
+                    <i data-lucide="users"></i>
+                    <h3 id="stat-staff-needed">0</h3>
+                    <p>Staff Needed</p>
+                </div>
+            </section>
+
+            <!-- Jobs Tracking (Active) -->
+            <h4 class="section-title" id="active-title">ACTIVE ORDERS TRACKING</h4>
+
+            <section class="jobs-list" id="jobs-list">
+                <!-- Mock Data Injected via JS -->
+            </section>
+            
+            <!-- Profile Section (Now Completed Orders) -->
+            <section id="profile-section" style="display: none;">
+                <div class="welcome-info" style="margin-bottom: 2rem;">
+                    <div class="avatar-circle" id="profile-avatar-initial">R</div>
+                    <img id="profile-user-avatar" src="" style="display:none; width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover;">
+                    <div class="welcome-text">
+                        <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--text-light);">Hi, <span id="profile-user-name-display">Rajesh</span></h2>
+                    </div>
+                </div>
+                <section class="stats-container" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 2rem; max-width: 500px;">
+                    <div class="stat-box">
+                        <i data-lucide="check-circle"></i>
+                        <h3 id="stat-completed">1</h3>
+                        <p>Completed Orders</p>
+                    </div>
+                    <div class="stat-box" style="border-color: rgba(16, 185, 129, 0.2); background-color: rgba(16, 185, 129, 0.05);">
+                        <i data-lucide="indian-rupee"></i>
+                        <h3 id="stat-spent">₹45k</h3>
+                        <p>Total Spent</p>
+                    </div>
+                </section>
+                
+                <h4 class="section-title">COMPLETED ORDERS</h4>
+                <section class="jobs-list" id="completed-jobs-list">
+                    <!-- Completed jobs injected via JS -->
+                </section>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" id="nav-requests" onclick="switchTab('requests')">
+                <i data-lucide="clipboard-list"></i>
+                <span>Requests</span>
+            </a>
+            <a href="#" class="nav-item" onclick="openPostModal()">
+                <i data-lucide="plus"></i>
+                <span>Post</span>
+            </a>
+            <a href="#" class="nav-item" id="nav-profile" onclick="switchTab('profile')">
+                <i data-lucide="user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Post Request Modal -->
+    <div class="modal-overlay" id="post-modal">
+        <div class="modal-content">
+            <div class="modal-header" style="flex-direction: column; align-items: flex-start; gap: 0.25rem;">
+                <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                    <h2>Post a Job</h2>
+                    <button class="close-btn" onclick="closePostModal()">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.875rem;">Fill in your catering needs</p>
+            </div>
+            <form id="post-job-form">
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="building-2" style="width: 1rem; height: 1rem;"></i> Mall Name</label>
+                    <input type="text" id="job-venue" required placeholder="e.g. DLF Mall of India">
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="map-pin" style="width: 1rem; height: 1rem;"></i> Location</label>
+                    <input type="text" id="job-location" required placeholder="e.g. Sector 18, Noida">
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="utensils" style="width: 1rem; height: 1rem;"></i> Food Type</label>
+                    <select id="job-food-type" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); background-color: rgba(0, 0, 0, 0.2); border-radius: 0.5rem; color: var(--text-muted); font-family: var(--font-sans); outline: none;">
+                        <option value="" disabled selected>Select food type</option>
+                        <option value="North Indian Thali">North Indian Thali</option>
+                        <option value="South Indian">South Indian</option>
+                        <option value="Chinese & Continental">Chinese & Continental</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Plates</label>
+                    <input type="number" id="job-plates" required placeholder="e.g. 200">
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="calendar" style="width: 1rem; height: 1rem;"></i> Date</label>
+                    <input type="date" id="job-date" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="clock" style="width: 1rem; height: 1rem;"></i> Start Time</label>
+                        <input type="time" id="job-start-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="clock" style="width: 1rem; height: 1rem;"></i> End Time</label>
+                        <input type="time" id="job-end-time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.25rem;"><i data-lucide="users" style="width: 1rem; height: 1rem;"></i> Persons Required</label>
+                    <input type="number" id="job-persons" required placeholder="e.g. 10">
+                </div>
+                
+                <div style="background-color: rgba(0,0,0,0.2); border: 1px solid var(--border-color); padding: 1rem; border-radius: 0.5rem; display: flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem;">
+                    <i data-lucide="map-pin" style="color: #ef4444; width: 1rem; height: 1rem;"></i>
+                    <span style="font-size: 0.875rem; color: var(--text-muted);">Sent to partners within <strong style="color: var(--text-dark);">2 km</strong> first, then <strong style="color: var(--text-dark);">5 km</strong>.</span>
+                </div>
+                
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1.5rem; justify-content: center; text-transform: uppercase;">POST REQUEST</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="notifications.js"></script>
+    <script src="dashboard-client.js"></script>
+</body>
+</html>

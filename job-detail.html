@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details - CaterConnect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="job-detail.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Colored Header Section -->
+        <div class="job-header-bg">
+            <button class="back-btn" onclick="goBack()">
+                <i data-lucide="arrow-left"></i>
+            </button>
+            <h1 id="job-title">Loading...</h1>
+            <p class="location-text"><i data-lucide="map-pin"></i> <span id="job-location">-</span></p>
+            <span class="status-badge" id="job-status">Status</span>
+        </div>
+
+        <div class="content-container">
+            <!-- Main Info Card -->
+            <div class="detail-card main-info">
+                <p class="posted-by">Posted by <strong id="posted-by-name">Client</strong></p>
+                
+                <div class="info-list">
+                    <div class="info-row">
+                        <div class="info-icon"><i data-lucide="building-2"></i></div>
+                        <div class="info-content">
+                            <span class="info-label">MALL NAME</span>
+                            <span class="info-value" id="info-venue">-</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon"><i data-lucide="map-pin"></i></div>
+                        <div class="info-content">
+                            <span class="info-label">LOCATION</span>
+                            <span class="info-value" id="info-location">-</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon"><i data-lucide="utensils"></i></div>
+                        <div class="info-content">
+                            <span class="info-label">MENU</span>
+                            <span class="info-value" id="info-menu">-</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon"><i data-lucide="calendar"></i></div>
+                        <div class="info-content">
+                            <span class="info-label">DATE</span>
+                            <span class="info-value" id="info-date">-</span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-icon"><i data-lucide="clock"></i></div>
+                        <div class="info-content">
+                            <span class="info-label">TIME</span>
+                            <span class="info-value" id="info-time">-</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="slots-badge">
+                    <span id="slots-remaining">0 slots remaining</span>
+                </div>
+            </div>
+
+            <!-- Accepted Partners Card -->
+            <div class="detail-card partners-card" id="partners-section">
+                <h2 class="partners-title"><i data-lucide="users"></i> Function Partners (<span id="partner-count">0</span>)</h2>
+                <div class="partners-list" id="partners-list">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <!-- Action Buttons (for partners to apply, or clients to edit) -->
+            <div id="action-container" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                <!-- Actions injected via JS based on user role -->
+            </div>
+        </div>
+    </div>
+
+    <script src="job-detail.js"></script>
+</body>
+</html>

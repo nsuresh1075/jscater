@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Dashboard - CaterConnect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="dashboard-partner.css">
+    <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i data-lucide="utensils-crossed"></i>
+                    <span>CaterConnect</span>
+                </div>
+                <div class="user-profile">
+                    <div class="notification-wrapper">
+                        <button class="notification-btn" id="notif-btn" onclick="toggleNotifications()">
+                            <i data-lucide="bell"></i>
+                            <span class="notif-badge" id="notif-count">0</span>
+                        </button>
+                        <div class="notif-dropdown" id="notif-dropdown" style="display: none;">
+                            <div class="notif-header">
+                                <h3>Notifications</h3>
+                                <button onclick="clearNotifs()">Clear all</button>
+                            </div>
+                            <div class="notif-list" id="notif-list">
+                                <p class="empty-notif">No new notifications</p>
+                            </div>
+                        </div>
+                    </div>
+                    <span id="user-name-display">Partner</span>
+                    <button class="logout-btn" onclick="logout()" title="Logout">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Partner Dashboard</h1>
+                    <p>Find catering events and manage your applications</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">
+                        <i data-lucide="search"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Available Jobs</h3>
+                        <p class="stat-value">12</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">
+                        <i data-lucide="briefcase"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>My Applications</h3>
+                        <p class="stat-value">3</p>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="section-title-small" id="explore-title" style="color: var(--muted); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; display: none;">Jobs Near You (0)</h4>
+            <div class="jobs-list" id="jobs-list">
+                <!-- Mock Data Injected via JS -->
+            </div>
+
+            <!-- Profile Section -->
+            <section id="profile-section" style="display: none;">
+                <div class="profile-header-new">
+                    <div class="profile-avatar-large" id="profile-avatar-initial">P</div>
+                    <h2 id="profile-name-new">Partner Name</h2>
+                    <p class="profile-email" id="profile-email">partner@example.com</p>
+                    
+                    <div class="verified-badge">
+                        <i data-lucide="check-circle"></i>
+                        <span>Verified Partner</span>
+                    </div>
+                </div>
+
+                <div class="profile-stats-grid">
+                    <div class="p-stat-card">
+                        <h4 id="profile-jobs-count">23</h4>
+                        <p>Jobs</p>
+                    </div>
+                    <div class="p-stat-card">
+                        <h4>4.5 <i data-lucide="star" style="width: 1rem; height: 1rem; display: inline; vertical-align: middle;"></i></h4>
+                        <p>Rating</p>
+                    </div>
+                    <div class="p-stat-card">
+                        <h4>28</h4>
+                        <p>Age</p>
+                    </div>
+                </div>
+
+                <h2 style="margin: 2rem 0 1rem 0; font-size: 1.25rem;">Event History</h2>
+                <div id="completed-events-list" class="jobs-list">
+                    <!-- Completed events injected via JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" id="nav-available" onclick="switchTab('available')">
+                <i data-lucide="search"></i>
+                <span>Explore</span>
+            </a>
+            <a href="#" class="nav-item" id="nav-profile" onclick="switchTab('profile')">
+                <i data-lucide="user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="notifications.js"></script>
+    <script src="dashboard-partner.js"></script>
+</body>
+</html>
